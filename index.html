@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЧАСТОТА — фестиваль электронной музыки и света, 14—16 августа 2027</title>
+<meta name="description" content="Фестиваль «Частота»: три дня, три сцены, 24 артиста. Включите звук — и страница начнёт двигаться в такт.">
+<meta name="theme-color" content="#07060b">
+<meta property="og:title" content="ЧАСТОТА — фестиваль электронной музыки и света">
+<meta property="og:description" content="14—16 августа 2027. Три дня, три сцены, 24 артиста.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Geologica:wght@300;400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#lineup">Перейти к лайнапу</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#hero">Частота<sup>27</sup></a>
+  <nav class="top__nav" aria-label="Основная навигация">
+    <a href="#lineup">Лайнап</a>
+    <a href="#stages">Сцены</a>
+    <a href="#tickets">Билеты</a>
+  </nav>
+  <a class="btn btn--small" href="#tickets">Купить билет</a>
+</header>
+
+<button class="sound" id="sound" type="button" aria-pressed="false">
+  <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="soundLabel">Включить звук</span>
+</button>
+
+<main>
+  <!-- 0 · ГЛАВНЫЙ ЭКРАН -->
+  <section class="sec sec--hero" id="hero" data-shape="0">
+    <p class="mono hero__kicker">Фестиваль электронной музыки и&nbsp;света</p>
+    <h1 class="giant" aria-label="Частота">ЧАСТОТА</h1>
+    <div class="hero__row">
+      <p class="hero__date">14—16 августа 2027<br><span>Карьер «Синий» · 90&nbsp;км от&nbsp;города</span></p>
+      <dl class="count" aria-label="До начала фестиваля">
+        <div><dd id="cdD">000</dd><dt>дней</dt></div>
+        <div><dd id="cdH">00</dd><dt>часов</dt></div>
+        <div><dd id="cdM">00</dd><dt>минут</dt></div>
+        <div><dd id="cdS">00</dd><dt>секунд</dt></div>
+      </dl>
+      <a class="btn" href="#tickets">Купить билет <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div><span>3 дня · 3 сцены · 24 артиста · 72 часа звука · </span><span>3 дня · 3 сцены · 24 артиста · 72 часа звука · </span><span>3 дня · 3 сцены · 24 артиста · 72 часа звука · </span><span>3 дня · 3 сцены · 24 артиста · 72 часа звука · </span></div></div>
+
+  <!-- 1 · ЛАЙНАП -->
+  <section class="sec" id="lineup" data-shape="1">
+    <header class="sec__head">
+      <p class="mono">01 / Лайнап</p>
+      <h2>Кто играет</h2>
+    </header>
+    <ul class="lineup" id="lineupList"></ul>
+    <p class="mono lineup__more">+ ещё 16 артистов — полный список в&nbsp;июне</p>
+  </section>
+
+  <!-- 2 · СЦЕНЫ -->
+  <section class="sec sec--stages" id="stages" data-shape="2">
+    <header class="sec__head">
+      <p class="mono">02 / Сцены</p>
+      <h2>Три сцены,<br>три характера</h2>
+    </header>
+    <ul class="stages">
+      <li><span class="mono">A</span><h3>Карьер</h3><p>Главная сцена на&nbsp;дне карьера. Звук отражается от&nbsp;стен, свет — от&nbsp;воды.</p><p class="mono">40 000 Вт · до 02:00</p></li>
+      <li><span class="mono">B</span><h3>Лес</h3><p>Эмбиент, живые составы и&nbsp;гамаки между сосен. Здесь выдыхают.</p><p class="mono">Круглосуточно</p></li>
+      <li><span class="mono">C</span><h3>Ангар</h3><p>Бетон, дым и&nbsp;прямая бочка. Техно от&nbsp;заката до&nbsp;рассвета.</p><p class="mono">22:00 — 07:00</p></li>
+    </ul>
+  </section>
+
+  <div class="ticker ticker--alt" aria-hidden="true"><div><span>Билеты дорожают 1 июня · кемпинг на 2 000 мест · </span><span>Билеты дорожают 1 июня · кемпинг на 2 000 мест · </span><span>Билеты дорожают 1 июня · кемпинг на 2 000 мест · </span><span>Билеты дорожают 1 июня · кемпинг на 2 000 мест · </span></div></div>
+
+  <!-- 3 · БИЛЕТЫ -->
+  <section class="sec sec--tickets" id="tickets" data-shape="3">
+    <header class="sec__head sec__head--center">
+      <p class="mono">03 / Билеты</p>
+      <h2>Три дня в&nbsp;августе</h2>
+    </header>
+    <ul class="tiers">
+      <li class="tier">
+        <p class="mono">Один день</p>
+        <p class="tier__price">4 900 <small>₽</small></p>
+        <ul><li>Любой день на&nbsp;выбор</li><li>Все три сцены</li><li>Вход до&nbsp;18:00</li></ul>
+        <button class="btn btn--ghost" type="button" data-tier="Один день">Выбрать</button>
+      </li>
+      <li class="tier tier--main">
+        <p class="mono">Три дня · берут чаще всего</p>
+        <p class="tier__price">11 900 <small>₽</small></p>
+        <ul><li>Все дни и&nbsp;все сцены</li><li>Вход и&nbsp;выход без ограничений</li><li>Шаттл от&nbsp;города включён</li></ul>
+        <button class="btn" type="button" data-tier="Три дня">Выбрать</button>
+      </li>
+      <li class="tier">
+        <p class="mono">Три дня + кемпинг</p>
+        <p class="tier__price">15 900 <small>₽</small></p>
+        <ul><li>Место под палатку у&nbsp;леса</li><li>Душ, зарядка, камера хранения</li><li>Утренний кофе каждый день</li></ul>
+        <button class="btn btn--ghost" type="button" data-tier="Три дня + кемпинг">Выбрать</button>
+      </li>
+    </ul>
+    <p class="notice mono" id="tierNote" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 4 · ФИНАЛ -->
+  <section class="sec sec--outro" id="outro" data-shape="4">
+    <h2 class="giant giant--md">До встречи<br>на частоте</h2>
+    <form class="sub" id="subForm" novalidate>
+      <label class="mono" for="email">Пришлём расписание первыми</label>
+      <div class="sub__row">
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn" type="submit">Подписаться</button>
+      </div>
+      <p class="notice mono" id="subNote" role="status" aria-live="polite"></p>
+    </form>
+    <footer class="foot mono">
+      <span>© 2027 Частота</span>
+      <span>18+ · Музыка на странице синтезируется в браузере</span>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </footer>
+  </section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
